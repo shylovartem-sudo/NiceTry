@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmic Cossack Power ⚔️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #000 0%, #090909 100%);
+      overflow: hidden;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+    }
+
+    main {
+      perspective: 800px;
+      animation: shake 8s infinite linear;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotateY(0deg); }
+      25% { transform: rotateY(5deg); }
+      75% { transform: rotateY(-5deg); }
+    }
+
+    table {
+      border-collapse: collapse;
+      border: 3px solid #ff002b;
+      background: rgba(20, 0, 0, 0.85);
+      box-shadow: 0 0 60px #ff002b, 0 0 120px #ff002b inset;
+      animation: pulse 3s infinite ease-in-out;
+      transform: rotateX(10deg);
+      backdrop-filter: blur(6px);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 50px #ff002b, 0 0 150px #ff002b inset; }
+      50% { box-shadow: 0 0 100px #ff004d, 0 0 200px #ff004d inset; }
+    }
+
+    caption {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #ff004d;
+      text-shadow: 0 0 30px #ff002b, 0 0 60px red;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { opacity: 0.8; }
+      to { opacity: 1; text-shadow: 0 0 50px red; }
+    }
+
+    th, td {
+      border: 1px solid #ff002b;
+      padding: 18px 36px;
+      text-align: center;
+      font-size: 1.2rem;
+      position: relative;
+    }
+
+    thead th {
+      background: linear-gradient(90deg, #ff002b 0%, #500000 100%);
+      color: #fff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    tbody tr {
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 0, 43, 0.2);
+      transform: scale(1.05);
+      box-shadow: 0 0 30px #ff002b;
+    }
+
+    tbody tr:hover td::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      border: 2px solid #ff002b;
+      animation: flash 0.3s forwards;
+    }
+
+    @keyframes flash {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    tfoot {
+      background: rgba(255, 0, 43, 0.15);
+      color: #ff8080;
+      font-weight: bold;
+      text-shadow: 0 0 10px red;
+    }
+
+    .energy {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,0,43,0.1) 0%, transparent 80%);
+      animation: energyFlow 5s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes energyFlow {
+      0% { transform: rotate(0deg); opacity: 0.8; }
+      100% { transform: rotate(360deg); opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="energy"></div>
+  <main>
+    <table>
+      <caption>⚔️ COSSACK POWER TABLE ⚔️</caption>
+      <thead>
+        <tr>
+          <th>NAME</th>
+          <th>RANK</th>
+          <th>AGE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Artem</td>
+          <td>War Chief</td>
+          <td>23</td>
+        </tr>
+        <tr>
+          <td>Davyd</td>
+          <td>Blade Master</td>
+          <td>21</td>
+        </tr>
+        <tr>
+          <td>Nastya</td>
+          <td>Battle Muse</td>
+          <td>20</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">Average Age</td>
+          <td>21.33</td>
+        </tr>
+      </tfoot>
+    </table>
+  </main>
+</body>
+</html>

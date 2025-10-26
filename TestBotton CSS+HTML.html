@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cossack Power Portal ⚡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Orbitron',sans-serif;
+  overflow:hidden;
+  background: linear-gradient(45deg, #0a0a0a, #100010, #000010);
+  background-size: 400% 400%;
+  animation: bgShift 20s ease infinite;
+  color:#fff;
+}
+
+@keyframes bgShift {
+  0% { background-position:0% 0%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 100%; }
+}
+
+.text-center {
+  position:absolute;
+  top:5%;
+  width:100%;
+  text-align:center;
+  font-size:2rem;
+  text-shadow:0 0 20px #ff003c,0 0 40px crimson;
+  animation:textGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  0% { text-shadow:0 0 10px #ff003c,0 0 20px crimson; }
+  100% { text-shadow:0 0 30px #ff004d,0 0 60px crimson; }
+}
+
+.portal {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 3px solid #ff002b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow:0 0 50px #ff002b, inset 0 0 30px #ff003c;
+  transition: transform 0.3s ease;
+}
+
+.portal:hover { transform: scale(1.05); }
+
+.portal-text {
+  color:#ff003c;
+  text-transform: uppercase;
+  letter-spacing:2px;
+  z-index:2;
+  font-size:1.2rem;
+  text-align:center;
+}
+
+.active-ring {
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  border:2px solid #ff002b;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  box-shadow:0 0 80px #ff002b, inset 0 0 40px #ff003c;
+  opacity:0.6;
+  pointer-events:none;
+  animation:ring 0.6s ease-out forwards;
+}
+
+@keyframes ring {
+  0% { transform:translate(-50%,-50%) scale(0.5); opacity:0.8; }
+  100% { transform:translate(-50%,-50%) scale(1.5); opacity:0; }
+}
+
+.particle {
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:#ff003c;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  animation:fly 1s ease-out forwards;
+}
+
+@keyframes fly {
+  0% { transform:translate(0,0) scale(1); opacity:1; }
+  100% { transform:translate(var(--x),var(--y)) scale(0.3); opacity:0; }
+}
+
+.bg-particle {
+  position:absolute;
+  width:2px;
+  height:2px;
+  background: #ff003c;
+  border-radius:50%;
+  opacity:0.4;
+  animation: floatBG 20s linear infinite;
+}
+
+@keyframes floatBG {
+  0% { transform:translate(0,0); }
+  50% { transform:translate(100px,-50px); }
+  100% { transform:translate(-50px,50px); }
+}
+</style>
+</head>
+<body>
+
+<div class="text-center" id="header-text">Activate the Cossack Power</div>
+
+<div class="portal" id="portal">
+  <div class="portal-text" id="portal-text">Activate Portal</div>
+</div>
+
+<script>
+const portal = document.getElementById('portal');
+const portalText = document.getElementById('portal-text');
+const headerText = document.getElementById('header-text');
+
+
+for(let i=0;i<50;i++){
+  const p = document.createElement('div');
+  p.className='bg-particle';
+  p.style.top=Math.random()*window.innerHeight+'px';
+  p.style.left=Math.random()*window.innerWidth+'px';
+  p.style.animationDuration=10+Math.random()*20+'s';
+  document.body.appendChild(p);
+}
+
+portal.addEventListener('click', () => {
+ 
+  const ring = document.createElement('div');
+  ring.className='active-ring';
+  portal.appendChild(ring);
+  setTimeout(()=>ring.remove(),600);
+
+
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    p.className='particle';
+    const angle=Math.random()*2*Math.PI;
+    const distance=Math.random()*180+50;
+    const x=Math.cos(angle)*distance+'px';
+    const y=Math.sin(angle)*distance+'px';
+    p.style.setProperty('--x',x);
+    p.style.setProperty('--y',y);
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1000);
+  }
+
+  
+  portalText.textContent="Power Activated!";
+  headerText.textContent="Now you have the power to code!";
+});
+</script>
+
+</body>
+</html>
